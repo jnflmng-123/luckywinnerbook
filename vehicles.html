@@ -5,6 +5,8 @@
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YV8NTHLCDE"></script>
 <script>
+// Owner opt-out: visit ?notrack once per device/browser to stop counting it (?track to undo)
+try{var q=location.search;if(/[?&]notrack\b/.test(q))localStorage.setItem('lw_notrack','1');if(/[?&]track\b/.test(q))localStorage.removeItem('lw_notrack');if(localStorage.getItem('lw_notrack')==='1')window['ga-disable-G-YV8NTHLCDE']=true;}catch(e){}
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-YV8NTHLCDE');
 document.addEventListener('DOMContentLoaded',function(){
