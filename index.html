@@ -128,8 +128,9 @@ ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:7px;heig
 strong{color:var(--fg);font-weight:600}
 
 .buybox{display:flex;flex-direction:column;align-items:center}
-.buy{display:inline-block;margin-top:28px;padding:16px 34px;font-family:var(--mono);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);text-decoration:none;transition:background .2s,color .2s}
-.buy:hover,.buy:focus-visible{background:var(--gold);color:var(--bg)}
+.buy{display:inline-block;margin-top:36px;padding:18px 36px;font-family:var(--mono);font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--bg);background:var(--gold);border:1px solid var(--gold);text-decoration:none;transition:background .2s,border-color .2s}
+.buy:hover,.buy:focus-visible{background:var(--paper);border-color:var(--paper)}
+@media(max-width:760px){.buy{margin-top:62px}}
 footer a{color:inherit}
 footer{border-top:1px solid var(--rule);padding:44px 0 64px;font-family:var(--mono);
   font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--silt);
