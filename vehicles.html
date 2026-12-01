@@ -2,6 +2,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucky Winner — Five Vehicles</title>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YV8NTHLCDE"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-YV8NTHLCDE');
+document.addEventListener('DOMContentLoaded',function(){
+  // Amazon buy clicks, tagged by where on the page they were clicked
+  document.querySelectorAll('a[href*="a.co/"],a[href*="amazon."]').forEach(function(a){
+    a.addEventListener('click',function(){
+      gtag('event','buy_click',{link_location:a.closest('footer')?'footer':(a.closest('.hero')?'hero':'body'),link_url:a.href,transport_type:'beacon'});
+    });
+  });
+  // Which story sections people actually reach
+  if('IntersectionObserver' in window){
+    var seen={},io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var h=e.target.querySelector('h2'),n=h?h.textContent.trim().slice(0,60):'(no heading)';
+      if(seen[n])return;seen[n]=1;gtag('event','section_view',{section_name:n});io.unobserve(e.target);
+    });},{threshold:0.4});
+    document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+  }
+  // Scroll depth at 25/50/75/100%
+  var marks=[25,50,75,100],hit={};
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement,p=(d.scrollTop+innerHeight)/d.scrollHeight*100;
+    marks.forEach(function(m){if(p>=m-1&&!hit[m]){hit[m]=1;gtag('event','scroll_depth',{percent:m});}});
+  },{passive:true});
+  // Opening excerpt taps (logline / last line expand)
+  document.querySelectorAll('.hero .logline,.hero .lastline').forEach(function(el){
+    el.addEventListener('click',function(){gtag('event','excerpt_expand',{element:el.className.split(' ')[0]});},{once:true});
+  });
+});
+</script>
 <style>
 :root{
   --bg:#08191F; --panel:#0E262E; --line:#C9C2AE; --line-quiet:#5E7379;
